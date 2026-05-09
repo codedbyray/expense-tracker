@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="expense.css">
+</head>
+<body>
+    <div class="container"> 
+        <div id="top">
+        <h1 id="tag">EXPENSE TRACKER</h1>
+        <p id="balance-tag">Your Balance</p>
+          <p id="balance-currency">&#x20B9;<span id="Balance">0</span></p>
+        <div id="income-expense">
+            <div class="income">
+                <label for="income-input" id="para-income">income</label>
+                <input id="income-input" type="text" inputmode="numeric"  placeholder="&#x20B9;">
+            </div>
+            <div class="expense">
+                <p class="total">TOTAL:&#x20B9;<span id="total-span">0</span></p>
+            </div>
+        </div>
+        </div>
+        <div class="transaction"> 
+            <b id="transaction-b">ADD TRANSACTION</b>
+            <div class="description">
+            <label for="desc" class="text">Description</label>
+               <input id="desc" class="enter-data" type="text"  placeholder="Enter the Description">
+            </div>
+            <div class="amount">
+                <label for="amt" class="text">Amount</label>
+                <input id="amt" class="enter-data" type="text" inputmode="numeric" placeholder="Enter the amount">
+            </div>
+            <button class="add-button"  id="add-transaction">Add Transaction</button>
+        </div>
+        </div>
+        <div class="date">
+                <input id="getdate" type="date" >
+            </div>
+        <div id="transaction-history">
+            
+            <div class="uppersection">
+                <div class="up">Date</div>
+                <div class="up">Description</div>
+                <div class="up">Amount</div>
+                <div class="up">Action</div>
+            </div>
+            <ol id="list">
+
+            </ol>
+        </div>
+        <div>
+            <button class="add-button" id="total-button">TOTAL</button>
+            <button class="add-button" id="gen-chart">Generate Chart</button>
+        </div>
+        <div class="chart-div">
+            <canvas id="mychart">
+            </canvas>
+        </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ <script src="expense.js"></script>   
+
+</body>
+</html>
