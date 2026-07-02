@@ -78,6 +78,7 @@ lis.append(divlis);
          //    visibility.style.visibility="hidden"; 
          //    console.log("its empty") 
          //        }
+        // totalExpense();
           })
  edit.addEventListener("click", function edi(){
     const id=newTransaction.id;
@@ -117,9 +118,10 @@ lis.append(divlis);
          spanAmt.innerText=inp1.value;
            obj.description=inp.value;
            obj.amount=inp1.value;
-           totalExpense();
+           totalExpense(); 
+           if (mychart){ 
             mychart.destroy();
-           graph();
+           graph();}
            localStorage.setItem("transaction",JSON.stringify(transaction));
         // spanDesc.remove();
         // spanAmt.remove();
@@ -158,8 +160,9 @@ function totalExpense(){
       element.balance=element.salary-element.Expense;
    });
    baln.innerText=transaction[0].balance;
+   document.getElementById("income-input").value=transaction[0].salary;
    localStorage.setItem("transaction",JSON.stringify(transaction));
-   console.log(transaction);
+   //console.log(transaction);
 
 };
 gen.addEventListener("click",graph);
@@ -190,6 +193,115 @@ function graph(){
 gen.disabled=true;
 gen.style.cursor="not-allowed";
 }
+
+window.onload=function(){ 
+  if(transaction.length===0){ 
+   visibility.style.visibility="hidden";
+   return;
+  }  
+  visibility.style.visibility="visible";
+  transaction.forEach(function(newTransaction){ 
+     
+   const lis=document.createElement("li");
+const del=document.createElement("button");
+del.classList.add("btn1-2");
+const edit=document.createElement("button");
+edit.classList.add("btn1-2");
+const div=document.createElement("div");
+div.classList.add("div-btn");
+const spanDesc=document.createElement("span");
+spanDesc.classList.add("spn");
+spanDesc.append(newTransaction.description);
+const spanAmt=document.createElement("span");
+spanAmt.classList.add("spn");
+spanAmt.append(newTransaction.amount);
+const spanDate=document.createElement("span");
+spanDate.append(newTransaction.date);
+spanDate.classList.add("spn");
+div.append(edit,del);
+edit.innerText="Edit";
+del.innerText="X";
+const divlis=document.createElement("div");
+divlis.classList.add("lis-box");
+divlis.append(spanDate,spanDesc,spanAmt,div);
+lis.append(divlis);
+ listItem.append(lis);
+
+ //--- delete ---//
+ del.addEventListener("click",function remove(){
+            let id=newTransaction.id;
+            const obj=transaction.findIndex(function fin(item){ 
+               return item.id===id;
+            });
+            if(newTransaction.Expense){ 
+               let newExp=newTransaction.Expense - newTransaction.amount; 
+               totalExp.innerText=newExp;
+               transaction.forEach(item=>{ 
+                  item.Expense=newExp;
+                  item.balance=item.salary-item.Expense;
+               });
+               baln.innerText=transaction[0].balance;
+               localStorage.setItem("transaction",JSON.stringify(transaction));
+            }
+          transaction.splice(obj,1);
+          localStorage.setItem("transaction",JSON.stringify(transaction));
+          lis.remove();
+          if(listItem.children.length===0){ 
+           visibility.style.visibility="hidden";
+            console.log("its empty");
+            total.style.visibility="hidden";
+            gen.style.visibility="hidden";
+          }
+          totalExpense();
+
+  })
+  //--- edit---//
+  edit.addEventListener("click", function edi(){
+    const id=newTransaction.id;
+    const obj=transaction.find(item=>item.id===id);
+     spanDesc.remove();
+     spanAmt.remove();
+     const inp=document.createElement("input");
+        inp.classList.add( "spn","input-span");
+     const inp1=document.createElement("input");
+            inp1.classList.add("spn","input-span");
+            inp.value=spanDesc.innerText;
+            inp1.value=spanAmt.innerText;
+            const chek=document.createElement("button");
+     chek.classList.add("btn1-2");
+     chek.innerHTML="done";
+     div.prepend(chek);
+     divlis.insertBefore(inp,div);
+     divlis.insertBefore(inp1,div);
+     edit.disabled=true;
+     edit.style.backgroundColor="";
+     chek.addEventListener("click",function add(){ 
+         spanDesc.innerText=inp.value;
+         spanAmt.innerText=inp1.value;
+           obj.description=inp.value;
+           obj.amount=inp1.value;
+           totalExpense(); 
+           if (mychart){ 
+            mychart.destroy();
+           graph();}
+           localStorage.setItem("transaction",JSON.stringify(transaction));
+        inp.remove();
+        inp1.remove();
+        chek.remove();
+        divlis.insertBefore(spanDesc,div);
+        divlis.insertBefore(spanAmt,div);
+        edit.disabled=false;
+    });
+ });
+});
+totalExpense();
+  }
+
+
+
+
+
+
 
 
  
